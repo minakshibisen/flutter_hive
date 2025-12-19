@@ -21,6 +21,8 @@ class _HomeScreenState extends State<HomeScreen> {
                 children: [
                   Text(snapshot.data!.get('name').toString()),
                   Text(snapshot.data!.get('details').toString()),
+                  Text(snapshot.data!.get('fluffy').toString()),
+                  Text(snapshot.data!.get('name').toString())
                 ],
               );
             },
@@ -35,6 +37,8 @@ class _HomeScreenState extends State<HomeScreen> {
           box.put('details', {'pro': 'developer', 'name': 'minakshi'});
           print(box.get('name'));
           print(box.get('details')['pro']);
+          var catbox = await Hive.openBox<Map>('Cat');
+          catbox.put('fluffy', {'name':'fluffy','age':'4'});
         },
         child: Icon(Icons.add),
       ),
